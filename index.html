@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineSearch | 영화 검색 & 추천</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">🎬 CineSearch</div>
+    </header>
+
+    <section class="hero">
+        <h1>당신의 다음 영화를<br>찾아보세요</h1>
+        <p>수백 개의 영화, 감독, 배우를 탐색하세요</p>
+        <div class="search-container">
+            <input type="text" class="search-bar" placeholder="영화, 배우, 감독 검색..." id="searchInput" autocomplete="off">
+            <div class="autocomplete-dropdown" id="autocompleteDropdown"></div>
+        </div>
+    </section>
+
+    <!-- Movie Detail View -->
+    <div id="movieDetailSection" class="movie-detail">
+        <button class="back-button" onclick="hideMovieDetail()">← 뒤로 가기</button>
+        <div class="detail-container">
+            <div class="detail-header" id="detailHeader">
+                <!-- Movie detail will be injected here -->
+            </div>
+            <div class="recommendations-section">
+                <h2 class="section-title">비슷한 영화</h2>
+                <div class="movie-grid-container">
+                    <button class="scroll-button left"
+                        onclick="scrollGrid('detailRecommendationGrid', 'left')">‹</button>
+                    <div class="movie-grid" id="detailRecommendationGrid"></div>
+                    <button class="scroll-button right"
+                        onclick="scrollGrid('detailRecommendationGrid', 'right')">›</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Browse View -->
+    <div id="browseView">
+        <div id="recommendationSection" class="section">
+            <h2 class="section-title">추천 영화</h2>
+            <div class="movie-grid-container">
+                <button class="scroll-button left" onclick="scrollGrid('recommendationGrid', 'left')">‹</button>
+                <div class="movie-grid" id="recommendationGrid"></div>
+                <button class="scroll-button right" onclick="scrollGrid('recommendationGrid', 'right')">›</button>
+            </div>
+        </div>
+
+        <div id="searchSection" class="section" style="display: none;">
+            <h2 class="section-title">검색 결과</h2>
+            <div class="movie-grid-container">
+                <button class="scroll-button left" onclick="scrollGrid('searchGrid', 'left')">‹</button>
+                <div class="movie-grid" id="searchGrid"></div>
+                <button class="scroll-button right" onclick="scrollGrid('searchGrid', 'right')">›</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
